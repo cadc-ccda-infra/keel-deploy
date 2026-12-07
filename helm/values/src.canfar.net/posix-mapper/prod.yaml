@@ -5,4 +5,4 @@ deployment:
 
     registryURL:
       - "https://spsrc27.iaa.csic.es/reg"
-      #- "https://reg.swesrc.chalmers.se"
+      - "https://reg.swesrc.chalmers.se"
