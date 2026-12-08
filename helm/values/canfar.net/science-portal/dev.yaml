@@ -1,0 +1,24 @@
+ingress:
+  hosts:
+    - host: dev.canfar.net
+      paths:
+        - path: /science-portal
+          pathType: Prefix
+
+# Sessions and storage are dev's own; login and certificates use the production
+# CADC West AC/cred, like the rest of dev.
+app:
+  api:
+    storage: "https://dev.canfar.net/arc/nodes/home/"
+    skaha: "https://dev.canfar.net/skaha"
+    login: "https://cadc-west-01.canfar.net/ac"
+  public:
+    certificateUrl: "https://cadc-west-01.canfar.net/cred"
+    api:
+      skaha: "https://dev.canfar.net/skaha"
+      login: "https://cadc-west-01.canfar.net/ac"
+    services:
+      storageManagement: "https://dev.canfar.net/storage/list"
+      sciencePortal: "https://dev.canfar.net/science-portal"
+  auth:
+    nextauthUrl: "https://dev.canfar.net/science-portal"

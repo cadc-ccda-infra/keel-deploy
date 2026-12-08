@@ -1,0 +1,92 @@
+kubernetesClusterDomain: keel-dev.local
+
+# Quoted because the chart uses Helm `default`, which treats an unquoted 0 as empty.
+replicaCount: "1"
+
+autoscaling:
+  enabled: false
+
+# The chart always installs Metrics. keel-dev has no monitoring namespace, so
+# Prometheus and OTLP export stay off. Capsule forbids chart ClusterRoles, so
+# ClusterQueue read access for the Metrics SA must come from outside, as in prod.
+metrics:
+  platformName: canfar
+  clusterName: keel-dev
+  rbac:
+    enabled: false
+    namespaces:
+      - canfar-workloads
+  networkPolicy:
+    egress:
+      kubeApiServer:
+        - ports:
+            - port: 6443
+              protocol: TCP
+  env:
+    METRICS_PROVIDERS__KUEUE__CLUSTER_QUEUES: '["cadc"]'
+    METRICS_PROVIDERS__KUEUE__NAMESPACES: '["canfar-workloads"]'
+
+deployment:
+  hostname: dev.canfar.net
+
+  skaha:
+    registryURL:
+      - https://dev.canfar.net/reg
+
+    cookieSignaturePublicKey:
+      existingSecret:
+        name: cookie-signature-public-key
+        path: RsaSignaturePub.key
+
+    sessions:
+      # Must be canfar-workloads: ClusterQueue cadc on keel-dev only admits that namespace.
+      namespace:
+        name: canfar-workloads
+        create: true
+      userStorage:
+        nodeURIPrefix: "vos://cadc.nrc.ca~arc"
+        spec:
+          persistentVolumeClaim:
+            claimName: canfar-workloads-dev-pvc
+      kueue:
+        rbac:
+          create: true
+        default:
+          queueName: "cadc-default"
+          priorityClass: "high"
+        headless:
+          queueName: "cadc-default"
+          priorityClass: "low"
+
+      # Sized for keel-dev's two worker nodes (ClusterQueue cadc: 28 CPU, 124Gi).
+      limitRange:
+        enabled: true
+        rbac:
+          create: true
+        spec:
+          max:
+            memory: "32Gi"
+            cpu: "8"
+            nvidia.com/gpu: "0"
+          default:
+            memory: "16Gi"
+            cpu: "4"
+            nvidia.com/gpu: "0"
+          defaultRequest:
+            memory: "4Gi"
+            cpu: "1"
+            nvidia.com/gpu: "0"
+
+      authorization:
+        group:
+          enabled: true
+          uri: "ivo://cadc.nrc.ca/gms?skaha-users"
+
+rbac:
+  create: true
+  # Capsule can't create cluster-scoped roles.
+  clusterRole:
+    create: false
+
+serviceAccount:
+  create: true
