@@ -1,0 +1,18 @@
+# User sessions mount the same keel-dev-test share as arc (cephfs-pvc.yaml), so
+# files in arc show up under /arc in sessions. Apply after skaha creates the
+# canfar-workloads namespace; secret arc-cephx must exist in that namespace first.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: canfar-workloads-dev-pvc
+  namespace: canfar-workloads
+  annotations:
+    rcs.uvic.ca/share-path: /volumes/_nogroup/02ce42c4-04ac-459c-bbb3-eb075ad0ce32/6fd125f0-a35a-4604-beb7-b7295bf1c82a
+    rcs.uvic.ca/share-secret: arc-cephx
+spec:
+  storageClassName: ''
+  volumeName: canfar-workloads-canfar-workloads-dev-pvc
+  accessModes: [ReadWriteMany]
+  resources:
+    requests:
+      storage: 1000Gi
