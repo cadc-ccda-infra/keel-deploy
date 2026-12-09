@@ -1,0 +1,26 @@
+kubernetesClusterDomain: keel-dev.local
+
+deployment:
+  hostname: dev.canfar.net
+
+  storageUI:
+    imagePullPolicy: Always
+    registryURL:
+      - "https://dev.canfar.net/reg"
+
+    cookieSignaturePublicKey:
+      existingSecret:
+        name: cookie-signature-public-key
+        path: RsaSignaturePub.key
+
+    # Lists replace, so JAVA_TOOL_OPTIONS from base.yaml is repeated here.
+    extraEnv:
+      - name: JAVA_TOOL_OPTIONS
+        value: "-XX:-UseBASE64Intrinsics"
+      - name: CANFAR_WEB_ROOT
+        value: "https://dev.canfar.net"
+
+    # Dev opens its own arc. vault (from base.yaml) can't be removed by an
+    # override, but it isn't in the dev registry, so it stays unreachable.
+    backend:
+      defaultService: arc
