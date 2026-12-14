@@ -197,7 +197,6 @@ Create these **before** or alongside the first sync. Do not commit secret materi
 | `site-capabilities-client-credentials` | `canfar-cansrc` | Gatekeeper (`existingSecret: true` in values) |
 | `science-portal-secrets` (`auth-secret`) | `canfar-src-staging` | Science portal NextAuth |
 | `science-portal-oidc-secret-staging-src` (`oidc-client-secret`) | `canfar-src-staging` | Science portal OIDC, storage UI OIDC |
-| `ghcr-at88mph-science-portal` | `canfar-src-staging` | Science portal image pull |
 | `cavern-uws-db-auth` | `canfar-src-staging` | Cavern UWS database (staging) |
 
 ServiceAccount **`skaha`** must also exist in **`canfar-cansrc`** for SKA services (see [Prerequisites in `canfar-cansrc`](#prerequisites-in-canfar-cansrc)).

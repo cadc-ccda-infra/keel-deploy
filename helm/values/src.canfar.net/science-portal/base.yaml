@@ -1,9 +1,6 @@
 # Shared defaults for science-portal Helm chart 2.x (Next.js app).
 # Chart: https://github.com/canfar/science-portal — values schema matches chart 2.0.0+.
 
-imagePullSecrets:
-  - name: ghcr-at88mph-science-portal
-
 podSecurityContext:
   runAsNonRoot: true
   runAsUser: 1001

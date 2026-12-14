@@ -133,7 +133,6 @@ Create in the target namespace before sync. Names are defined in values, not in 
 | `site-capabilities-client-credentials` | `canfar-cansrc` | Site capabilities API client credentials — Gatekeeper (`existingSecret: true`) |
 | `science-portal-secrets` | `canfar-src-staging` | `auth-secret` — NextAuth |
 | `science-portal-oidc-secret-staging-src` | `canfar-src-staging` | `oidc-client-secret` — science portal and storage UI (staging) |
-| `ghcr-at88mph-science-portal` | `canfar-src-staging` | Image pull for science portal chart |
 | `cavern-uws-db-auth` | `canfar-src-staging` | Cavern UWS PostgreSQL (staging overlay) |
 
 ## Storage and volumes
