@@ -29,8 +29,9 @@ metrics:
   clusterName: keel-prod
   rbac:
     enabled: false
+    # LocalQueue listing for User Metrics (sessions live here, not staging).
     namespaces:
-      - canfar-staging-workloads
+      - canfar-workloads
   image:
     repository: images.opencadc.org/platform/metrics
     tag: v0.1.7

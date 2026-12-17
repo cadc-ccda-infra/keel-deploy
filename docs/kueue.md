@@ -46,7 +46,9 @@ flowchart TD
 | LocalQueue | `cadc-default`, `cadc-unions`, `cadc-canucs` | `canfar-workloads` | [`helm/values/canfar.net/kueue/localQueues/prod.cadc.yml`](../helm/values/canfar.net/kueue/localQueues/prod.cadc.yml) |
 | LocalQueue | `src-default` | `canfar-src-workloads` | [`helm/values/src.canfar.net/kueue/localQueues/prod.src.yml`](../helm/values/src.canfar.net/kueue/localQueues/prod.src.yml) |
 
-`cadc` admits Jobs from `canfar-workloads` only. `src` admits Jobs from `canfar-src-workloads` only. Both join Cohort `canfar` for borrowing and preemption. Metrics does **not** read the Cohort; platform capacity is the sum of configured ClusterQueue nominal quotas.
+`cadc` admits Jobs from `canfar-workloads` and `canfar-staging-workloads` into **one** nominal quota pool. `src` admits Jobs from `canfar-src-workloads` and `canfar-staging-src-workloads` the same way. Both join Cohort `canfar` for borrowing and preemption. Metrics does **not** read the Cohort; platform capacity is the sum of configured ClusterQueue nominal quotas. Staging and prod Skaha on canfar.net therefore share the same `cadc` GPU and CPU ledger when both list `CLUSTER_QUEUES: ["cadc","src"]`.
+
+ResourceFlavor `default` is intentionally empty (`spec: {}`). Skaha places GPU pods with `nvidia.com/gpu.count` affinity; Kueue does not pin a GPU product label on the flavor.
 
 ### Labels
 
@@ -72,9 +74,19 @@ Authoritative numbers are in the ClusterQueue YAML. Current prod nominal/lending
 | cpu | 2800 | 200 |
 | memory | 12400Gi | 1600Gi |
 | ephemeral-storage | 99200Gi | 4800Gi |
-| nvidia.com/gpu | 112 | 0 |
+| nvidia.com/gpu | 32 | 0 |
+
+`cadc` GPU `nominalQuota` / `lendingLimit` of **32** matches the live keel-prod H100 NVL MIG pool (four nodes × eight `nvidia.com/gpu` slices, product `NVIDIA-H100-NVL-MIG-3g.47gb`). `src` keeps GPU nominal **0** but may still **borrow** unused `cadc` GPUs through Cohort `canfar` (`lendingLimit` equals nominal on `cadc`; `src` has no `borrowingLimit`).
+
+Every resource sets `lendingLimit` equal to `nominalQuota` (full lend). Cohort borrow/preempt uses `reclaimWithinCohort` / `borrowWithinCohort` / `withinClusterQueue: LowerPriority`, with `borrowWithinCohort.maxPriorityThreshold: 10000` aligned to WorkloadPriorityClass `low`.
+
+Controller `admissionFairSharing.resourceWeights.nvidia.com/gpu: 35` is a fair-share **weight** (one GPU ≈ 35 CPU), not a device count or transform.
+
+The prod/dev comparison table `nodeSelector` row is **Kueue controller pod** placement (`skaha.opencadc.org/node-type: service-node`), not ResourceFlavor topology.
 
 ### Skaha queue names
+
+Until the science-platform chart cutover to per-user LocalQueues (`<user>-<community>-lq`), canfar.net Skaha still uses the static shared LocalQueues below. Keep those LocalQueue manifests; do not remove them while `queueName` remains in Skaha values.
 
 | Skaha values | `queueName` | LocalQueue |
 | ------------ | ----------- | ---------- |
@@ -92,7 +104,7 @@ A **separate** cluster uses the `dev.*` files. It is not an overlay on keel-prod
 | Controller requests / limits | 2 CPU / 4Gi, 6 CPU / 12Gi | 250m / 512Mi, 1 CPU / 1Gi |
 | Managed namespaces | `canfar-workloads` and `canfar-src-workloads` | `canfar-workloads` only |
 | ClusterQueues | `cadc` and `src` | `cadc` only (no `dev.src.yml`) |
-| cadc cpu / memory / ephemeral / GPU | 2800 / 12400Gi / 99200Gi / 112 | 28 / 124Gi / 992Gi / 0 |
+| cadc cpu / memory / ephemeral / GPU | 2800 / 12400Gi / 99200Gi / 32 | 28 / 124Gi / 992Gi / 0 |
 | nodeSelector | `skaha.opencadc.org/node-type: service-node` | same |
 
 Dev cadc quota is 1% of prod cadc for cpu, memory, and ephemeral storage, with GPU disabled. ResourceFlavor and priority class **names** match prod (`default`, `low` / `medium` / `high`); that is safe because they land on another cluster.

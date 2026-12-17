@@ -32,8 +32,8 @@ spec:
               nominalQuota: "99200Gi"
               lendingLimit: "99200Gi"
             - name: "nvidia.com/gpu"
-              nominalQuota: "112"
-              lendingLimit: "112"
+              nominalQuota: "32"
+              lendingLimit: "32"
   preemption:
     reclaimWithinCohort: LowerPriority
     borrowWithinCohort:
