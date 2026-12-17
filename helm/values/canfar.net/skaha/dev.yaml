@@ -43,6 +43,9 @@ deployment:
       namespace:
         name: canfar-workloads
         create: true
+      # keel-dev worker nodes only have ~17Gi allocatable ephemeral storage; the chart default (20Gi) never schedules.
+      minEphemeralStorage: "5Gi"
+      maxEphemeralStorage: "15Gi"
       userStorage:
         nodeURIPrefix: "vos://cadc.nrc.ca~arc"
         spec:
