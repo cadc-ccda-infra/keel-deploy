@@ -60,7 +60,7 @@ metrics:
     METRICS_OTEL__SERVICE_NAME: "skaha-metrics"
     METRICS_OTEL__EXPORT_INTERVAL_MILLIS: "60000"
     METRICS_OTEL__DEPLOYMENT_ENVIRONMENT: "production"
-    METRICS_OTEL__KUBERNETES_NAMESPACE: "canfar-system-production"
+    METRICS_OTEL__KUBERNETES_NAMESPACE: "canfar-src-production"
 
 deployment:
   hostname: src.canfar.net
