@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cadc-reg-staging-reg-properties
+  labels:
+    app.kubernetes.io/instance: cadc-reg-staging
+data:
+  reg.properties: |
+    org.opencadc.reg.authority = cadc.nrc.ca

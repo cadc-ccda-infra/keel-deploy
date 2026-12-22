@@ -1,0 +1,103 @@
+# OAI staging mounts — generated from manifests/canfar.net/reg/content/
+# Regenerate: manifests/canfar.net/reg/generate-oai-configmap.sh
+volumeMounts:
+  - mountPath: /usr/share/tomcat/.ssl/
+    name: servops-cert
+    readOnly: true
+  - name: oai-content
+    mountPath: /content
+    readOnly: true
+  - name: reg-properties
+    mountPath: /config/reg.properties
+    subPath: reg.properties
+    readOnly: true
+volumes:
+  - name: servops-cert
+    secret:
+      defaultMode: 420
+      secretName: servops-clientcert
+  - name: oai-content
+    configMap:
+      name: cadc-reg-staging-oai-content
+      items:
+        - key: Identify.xml
+          path: Identify.xml
+        - key: ListMetadataFormats.xml
+          path: ListMetadataFormats.xml
+        - key: ListSets.xml
+          path: ListSets.xml
+        - key: cadc.nrc.ca.xml
+          path: cadc.nrc.ca.xml
+        - key: cadc.nrc.ca__apass.xml
+          path: cadc.nrc.ca/apass.xml
+        - key: cadc.nrc.ca__archive__cfht.xml
+          path: cadc.nrc.ca/archive/cfht.xml
+        - key: cadc.nrc.ca__archive__gsa.xml
+          path: cadc.nrc.ca/archive/gsa.xml
+        - key: cadc.nrc.ca__archive__hst.xml
+          path: cadc.nrc.ca/archive/hst.xml
+        - key: cadc.nrc.ca__archive__jcmt.xml
+          path: cadc.nrc.ca/archive/jcmt.xml
+        - key: cadc.nrc.ca__argus.xml
+          path: cadc.nrc.ca/argus.xml
+        - key: cadc.nrc.ca__cfht.xml
+          path: cadc.nrc.ca/cfht.xml
+        - key: cadc.nrc.ca__cfhtmegapipe.xml
+          path: cadc.nrc.ca/cfhtmegapipe.xml
+        - key: cadc.nrc.ca__cfhtterapix.xml
+          path: cadc.nrc.ca/cfhtterapix.xml
+        - key: cadc.nrc.ca__cfhtwirwolf.xml
+          path: cadc.nrc.ca/cfhtwirwolf.xml
+        - key: cadc.nrc.ca__cgps.xml
+          path: cadc.nrc.ca/cgps.xml
+        - key: cadc.nrc.ca__cvo.xml
+          path: cadc.nrc.ca/cvo.xml
+        - key: cadc.nrc.ca__dao.xml
+          path: cadc.nrc.ca/dao.xml
+        - key: cadc.nrc.ca__daoplates.xml
+          path: cadc.nrc.ca/daoplates.xml
+        - key: cadc.nrc.ca__fuse.xml
+          path: cadc.nrc.ca/fuse.xml
+        - key: cadc.nrc.ca__gemini.xml
+          path: cadc.nrc.ca/gemini.xml
+        - key: cadc.nrc.ca__gms.xml
+          path: cadc.nrc.ca/gms.xml
+        - key: cadc.nrc.ca__hips.xml
+          path: cadc.nrc.ca/hips.xml
+        - key: cadc.nrc.ca__hips2.xml
+          path: cadc.nrc.ca/hips2.xml
+        - key: cadc.nrc.ca__hst.xml
+          path: cadc.nrc.ca/hst.xml
+        - key: cadc.nrc.ca__hsthla.xml
+          path: cadc.nrc.ca/hsthla.xml
+        - key: cadc.nrc.ca__iris.xml
+          path: cadc.nrc.ca/iris.xml
+        - key: cadc.nrc.ca__jcmt.xml
+          path: cadc.nrc.ca/jcmt.xml
+        - key: cadc.nrc.ca__macho.xml
+          path: cadc.nrc.ca/macho.xml
+        - key: cadc.nrc.ca__most.xml
+          path: cadc.nrc.ca/most.xml
+        - key: cadc.nrc.ca__omm.xml
+          path: cadc.nrc.ca/omm.xml
+        - key: cadc.nrc.ca__org.xml
+          path: cadc.nrc.ca/org.xml
+        - key: cadc.nrc.ca__registry.xml
+          path: cadc.nrc.ca/registry.xml
+        - key: cadc.nrc.ca__sia.xml
+          path: cadc.nrc.ca/sia.xml
+        - key: cadc.nrc.ca__tap.xml
+          path: cadc.nrc.ca/tap.xml
+        - key: cadc.nrc.ca__ukirt.xml
+          path: cadc.nrc.ca/ukirt.xml
+        - key: cadc.nrc.ca__vault.xml
+          path: cadc.nrc.ca/vault.xml
+        - key: cadc.nrc.ca__vgps.xml
+          path: cadc.nrc.ca/vgps.xml
+        - key: cadc.nrc.ca__vospace.xml
+          path: cadc.nrc.ca/vospace.xml
+        - key: cadc.nrc.ca__youcat.xml
+          path: cadc.nrc.ca/youcat.xml
+  - name: reg-properties
+    configMap:
+      name: cadc-reg-staging-reg-properties

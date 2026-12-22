@@ -17,9 +17,13 @@ spec:
         valueFiles:
           - $values/helm/values/cadc-west.canfar.net/reg/base.yaml
           - $values/helm/values/cadc-west.canfar.net/reg/staging.yaml
+          - $values/helm/values/cadc-west.canfar.net/reg/staging-oai.yaml
     - repoURL: https://github.com/cadc-ccda-infra/keel-deploy.git
       targetRevision: main
       ref: values
+    - repoURL: https://github.com/cadc-ccda-infra/keel-deploy.git
+      targetRevision: main
+      path: manifests/canfar.net/reg/staging
   destination:
     server: https://kubernetes.default.svc
     namespace: cadc-system-staging

@@ -1,0 +1,2002 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cadc-reg-staging-oai-content
+  labels:
+    app.kubernetes.io/instance: cadc-reg-staging
+data:
+  Identify.xml: |
+    <?xml version="1.0" encoding="UTF-8"?>
+    <Identify>
+        <repositoryName>CADC repository</repositoryName>
+        <baseURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg/oai</baseURL>
+        <protocolVersion>2.0</protocolVersion>
+        <adminEmail>cadc@nrc.ca</adminEmail>
+        <earliestDatestamp>2000-01-01T00:00:00Z</earliestDatestamp>
+        <deletedRecord>persistent</deletedRecord>
+        <granularity>YYYY-MM-DDThh:mm:ssZ</granularity>
+        <description>
+          <ri:Resource created="2011-12-09T14:24:09Z" status="active" updated="2021-09-19T23:00:20Z" 
+                       xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                       xmlns:vg="http://www.ivoa.net/xml/VORegistry/v1.0" 
+                       xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                       xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1"
+                       xsi:type="vg:Registry" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title >CADC Registry</title>
+              <shortName>CADC Registry</shortName>
+              <identifier>ivo://cadc.nrc.ca/registry</identifier>
+              <curation xmlns="">
+                <publisher>Canadian Astronomy Data Centre</publisher>
+                <contact>
+                  <name>John Ouellette</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>john.ouellette@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content>
+                <subject>registry</subject>
+                <description>CADC Registry</description>
+                <referenceURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg</referenceURL>
+                <type>Registry</type>
+              </content>
+              <capability standardID="ivo://ivoa.net/std/VOSI#capabilities">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                    <accessURL use="full">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg/capabilities</accessURL>
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/Registry" xsi:type="vg:Harvest">
+                <interface role="std" xsi:type="vg:OAIHTTP">
+                  <accessURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg/oai</accessURL>
+                </interface>
+                <maxRecords>100</maxRecords>
+              </capability>
+              <full>false</full>
+              <managedAuthority xmlns="">cadc.nrc.ca</managedAuthority>
+            </ri:Resource>
+        </description>
+      </Identify>
+  ListMetadataFormats.xml: |
+    <?xml version="1.0" encoding="UTF-8"?>
+    <ListMetadataFormats>
+        <metadataFormat>
+          <metadataPrefix>ivo_vor</metadataPrefix>
+          <schema>http://www.ivoa.net/xml/VOResource/v1.0</schema>
+          <metadataNamespace>http://www.ivoa.net/xml/VOResource/v1.0</metadataNamespace>
+        </metadataFormat>
+        <!--
+        <metadataFormat>
+          <metadataPrefix>oai_dc</metadataPrefix>
+          <schema>http://www.openarchives.org/OAI/2.0/oai_dc.xsd</schema>
+          <metadataNamespace>http://www.openarchives.org/OAI/2.0/oai_dc/</metadataNamespace>
+        </metadataFormat>
+        -->
+      </ListMetadataFormats>  ListSets.xml: |
+    <?xml version="1.0" encoding="UTF-8"?>
+    <ListSets>
+        <set>
+          <setSpec>ivo_managed</setSpec>
+          <setName>ivo_managed</setName>
+        </set>
+      </ListSets>
+  cadc.nrc.ca.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca</identifier>
+            <datestamp>2019-09-20T16:00:02Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2005-01-27T21:58:27Z" status="active" updated="2019-09-20T16:00:02Z" 
+                    xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                    xmlns:vg="http://www.ivoa.net/xml/VORegistry/v1.0" 
+                    xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vg:Authority" >
+              <title xmlns="">Canadian Astronomy Data Centre</title>
+              <shortName xmlns="">CADC</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca</identifier>
+              <curation xmlns="">
+                <publisher>Canadian Astronomy Data Centre</publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd, Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject>virtual observatory</subject>
+                <description>authority for CADC</description>
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Other</type>
+                <contentLevel>General</contentLevel>
+              </content>
+              <managingOrg xmlns="">Canadian Astronomy Data Centre</managingOrg>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__apass.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/APASS</identifier>
+            <datestamp>2019-06-15T21:15:00Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:39:42Z" status="active" updated="2019-06-15T21:15:00Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">APASS Data Archive</title>
+              <shortName xmlns="">APASS Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/APASS</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__archive__cfht.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/archive/cfht</identifier>
+            <datestamp>2019-06-15T21:15:04Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2012-04-26T15:57:45Z" status="active" updated="2019-06-15T21:15:04Z" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:stc="http://www.ivoa.net/xml/STC/stc-v1.30.xsd" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" 
+                         xmlns:xlink="http://www.w3.org/1999/xlink" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Canada-France-Hawaii Telescope Archive</title>
+              <shortName xmlns="">CFHT Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/archive/cfht</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org">
+          Canadian Astronomy Data Centre    </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd
+    Victoria, BC, Canada
+    V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>CFHT Archive web site</description>
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/cfht/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+              <coverage xmlns="">
+                <stc:STCResourceProfile>
+                  <stc:AstroCoordSystem id="cadc_nrc_ca_archive_cfht_cadc.nrc.ca_archive_cfht_UTC-ICRS-TOPO" xlink:href="ivo://STClib/CoordSys#UTC-ICRS-TOPO" xlink:type="simple" />
+                  <stc:AstroCoordArea coord_system_id="cadc_nrc_ca_archive_cfht_cadc.nrc.ca_archive_cfht_UTC-ICRS-TOPO">
+                    <stc:AllSky />
+                  </stc:AstroCoordArea>
+                </stc:STCResourceProfile>
+                <waveband>Optical</waveband>
+                <waveband>UV</waveband>
+              </coverage>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__archive__gsa.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/archive/gsa</identifier>
+            <datestamp>2019-06-15T21:15:03Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2005-01-27T22:04:26Z" status="active" updated="2019-06-15T21:15:03Z" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:stc="http://www.ivoa.net/xml/STC/stc-v1.30.xsd" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" 
+                         xmlns:xlink="http://www.w3.org/1999/xlink" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Gemini Science Archive</title>
+              <shortName xmlns="">GSA</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/archive/gsa</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org">
+          Canadian Astronomy Data Centre    </publisher>
+                <contact>
+                  <name>David Bohlender</name>
+                  <address>5071 West Saanich Rd
+    Victoria, BC, Canada
+    V9E 2E7</address>
+                  <email>david.bohlender@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>Gemini Science Archive web site</description>
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/gemini/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+              <coverage xmlns="">
+                <stc:STCResourceProfile>
+                  <stc:AstroCoordSystem id="cadc_nrc_ca_archive_gsa_cadc.nrc.ca_archive_gsa_UTC-ICRS-TOPO" xlink:href="ivo://STClib/CoordSys#UTC-ICRS-TOPO" xlink:type="simple" />
+                  <stc:AstroCoordArea coord_system_id="cadc_nrc_ca_archive_gsa_cadc.nrc.ca_archive_gsa_UTC-ICRS-TOPO">
+                    <stc:AllSky />
+                  </stc:AstroCoordArea>
+                </stc:STCResourceProfile>
+                <waveband>Infrared</waveband>
+                <waveband>Optical</waveband>
+              </coverage>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__archive__hst.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/archive/hst</identifier>
+            <datestamp>2019-06-15T21:15:02Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2005-01-27T22:09:19Z" status="active" updated="2019-06-15T21:15:02Z" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:stc="http://www.ivoa.net/xml/STC/stc-v1.30.xsd" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" 
+                         xmlns:xlink="http://www.w3.org/1999/xlink" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Hubble Space Telescope Archive at CADC</title>
+              <shortName xmlns="">HST Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/archive/hst</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org">
+          Canadian Astronomy Data Centre    </publisher>
+                <contact>
+                  <name>Daniel Durand</name>
+                  <address>5071 West Saanich Rd
+    Victoria, BC, Canada
+    V9E 2E7</address>
+                  <email>daniel.durand@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>HST Archive web site</description>
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/hst/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+              <coverage xmlns="">
+                <stc:STCResourceProfile>
+                  <stc:AstroCoordSystem id="cadc_nrc_ca_archive_hst_cadc.nrc.ca_archive_hst_UTC-ICRS-TOPO" xlink:href="ivo://STClib/CoordSys#UTC-ICRS-TOPO" xlink:type="simple" />
+                  <stc:AstroCoordArea coord_system_id="cadc_nrc_ca_archive_hst_cadc.nrc.ca_archive_hst_UTC-ICRS-TOPO">
+                    <stc:AllSky />
+                  </stc:AstroCoordArea>
+                </stc:STCResourceProfile>
+                <waveband>Optical</waveband>
+                <waveband>UV</waveband>
+              </coverage>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__archive__jcmt.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/archive/jcmt</identifier>
+            <datestamp>2019-06-15T21:15:01Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2012-04-26T16:02:56Z" status="active" updated="2019-06-15T21:15:01Z" 
+                    xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                    xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" 
+                    xmlns:xlink="http://www.w3.org/1999/xlink" xsi:type="vs:DataCollection" 
+                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">James Clerk Maxwell Telescope Archive at CADC</title>
+              <shortName xmlns="">JCMT Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/archive/jcmt</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org">
+             Canadian Astronomy Data Centre
+          </publisher>
+                <contact>
+                  <name>Russell Redman</name>
+                  <address>5071 West Saanich Rd
+    Victoria, BC, Canada
+    V9E 2E7</address>
+                  <email>Russell.Redman@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>JCMT Archive web site</description>
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/jcmt/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+              <coverage xmlns="">
+                <stc:STCResourceProfile xmlns:stc="http://www.ivoa.net/xml/STC/stc-v1.30.xsd">
+                  <stc:AstroCoordSystem id="cadc_nrc_ca_archive_jcmt_cadc.nrc.ca_archive_jcmt_UTC-ICRS-TOPO" xlink:href="ivo://STClib/CoordSys#UTC-ICRS-TOPO" xlink:type="simple" />
+                  <stc:AstroCoordArea coord_system_id="cadc_nrc_ca_archive_jcmt_cadc.nrc.ca_archive_jcmt_UTC-ICRS-TOPO">
+                    <stc:AllSky />
+                  </stc:AstroCoordArea>
+                </stc:STCResourceProfile>
+                <waveband>Millimeter</waveband>
+              </coverage>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__argus.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+    <GetRecord>
+        <record>
+            <header>
+                <identifier>ivo://cadc.nrc.ca/argus</identifier>
+                <datestamp>2022-02-15T21:50:00Z</datestamp>
+                <setSpec>ivo_managed</setSpec>
+            </header>
+        <metadata>
+            <ri:Resource created="2019-09-20T16:00:10Z" status="active" updated="2022-02-15T21:50:00Z" 
+                xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" 
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vs:CatalogService" >
+                
+                <title xmlns="">CADC Archive Query Service</title>
+                <shortName>CADC TAP</shortName>
+                <identifier xmlns="">ivo://cadc.nrc.ca/argus</identifier>
+                <curation xmlns="">
+                    <publisher ivo-id="ivo://cadc.nrc.ca/org">Canadian Astronomy Data Centre</publisher>
+                    <contact>
+                      <name>John Ouellette</name>
+                      <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                      <email>john.ouellette@nrc-cnrc.gc.ca</email>
+                    </contact>
+                </curation>
+                <content xmlns="">
+                    <subject />
+                    <description>
+                        Query service for observation metadata for all CADC archival data holdings. This service
+                        provides Table Access Protocol (TAP) API access to observation metadata conforming to the
+                        Common Archive Observation Model (CAOM) and the IVOA ObsCore data model.
+                        
+                        The current dynamic collections (new data arriving) include: CFHT, CFHTMEGAPIPE, DAO, DRAO, GEMINI, HST,
+                        JCMT, NEOSSAT, OMM, TESS, VLASS.
+                        
+                        The current static collections include: APASS, BLAST, CFHTTERAPIX, CFHTWIRWOLF, 
+                        CGPS, DAOPLATES, FUSE, HSTHLA, IRIS, MACHO, MOST, NGVS, UKIRT, VGPS.
+                        
+                        The curent external collections (metadata only, data served by original data centre) include:
+                        CHANDRA, NOAO, SDSS, SUBARU, XMM.
+                    </description>
+                    <referenceURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus</referenceURL>
+                    <type>Other</type>
+                </content>
+                <capability standardID="ivo://ivoa.net/std/VOSI#capabilities" xmlns="">
+                    <interface version="1.0" xsi:type="vs:ParamHTTP">
+                        <accessURL use="full">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/capabilities</accessURL>
+                    </interface>
+                </capability>
+                <capability standardID="ivo://ivoa.net/std/VOSI#availability" xmlns="">
+                    <interface version="1.0" xsi:type="vs:ParamHTTP">
+                        <accessURL use="full">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/availability</accessURL>
+                    </interface>
+                </capability>
+                <capability standardID="ivo://ivoa.net/std/VOSI#tables" xmlns="">
+                    <interface version="1.0" xsi:type="vs:ParamHTTP">
+                        <accessURL use="full">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus/tables</accessURL>
+                    </interface>
+                </capability>
+                <capability standardID="ivo://ivoa.net/std/TAP" xmlns:tr="http://www.ivoa.net/xml/TAPRegExt/v1.0" xsi:type="tr:TableAccess">
+                    <interface xsi:type="vs:ParamHTTP" role="std" version="1.1">
+                        <accessURL use="base">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus</accessURL>
+                        <securityMethod />
+                        <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                        <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                    </interface>
+                    <dataModel ivo-id="ivo://ivoa.net/std/ObsCore/v1.1">ObsCore-1.1</dataModel>
+                    <language>
+                        <name>ADQL</name>
+                        <version ivo-id="ivo://ivoa.net/std/ADQL#v2.0">2.0</version>
+                        <description>ADQL-2.0</description>
+                        <languageFeatures type="ivo://ivoa.net/std/TAPRegExt#features-adqlgeo">
+                            <feature><form>POINT</form></feature>
+                            <feature><form>CIRCLE</form></feature>
+                            <feature><form>POLYGON</form></feature>
+                            <feature><form>REGION</form></feature>
+                            <feature><form>CONTAINS</form></feature>
+                            <feature><form>INTERSECTS</form></feature>
+                            <feature><form>AREA</form></feature>
+                            <feature><form>CENTROID</form></feature>
+                            <feature><form>COORDSYS</form></feature>
+                            <feature><form>COORD1</form></feature>
+                            <feature><form>COORD2</form></feature>
+                        </languageFeatures>
+                    </language>
+                    <language>
+                        <name>PQL</name>
+                        <version>0.1</version>
+                        <description>non-standard experimental PQL</description>
+                    </language>
+                    <outputFormat ivo-id="ivo://ivoa.net/std/TAPRegExt#output-votable-td">
+                        <mime>application/x-votable+xml</mime>
+                        <alias>votable</alias>
+                    </outputFormat>
+                    <outputFormat ivo-id="ivo://ivoa.net/std/TAPRegExt#output-votable-td">
+                        <mime>text/xml</mime>
+                        </outputFormat>
+                    <outputFormat>
+                        <mime>text/csv</mime>
+                        <alias>csv</alias>
+                    </outputFormat>
+                    <outputFormat>
+                        <mime>text/tab-separated-values</mime>
+                        <alias>tsv</alias>
+                    </outputFormat>
+                    <uploadMethod ivo-id="ivo://ivoa.net/std/TAPRegExt#upload-inline" />
+                    <uploadMethod ivo-id="ivo://ivoa.net/std/TAPRegExt#upload-http" />
+                    <uploadMethod ivo-id="ivo://ivoa.net/std/TAPRegExt#upload-https" />
+                    <retentionPeriod>
+                        <default>604800</default>
+                        <hard>604800</hard>
+                    </retentionPeriod>
+                    <executionDuration>
+                        <default>600</default>
+                        <hard>600</hard>
+                    </executionDuration>
+                    <!-- outputLimit for async queries: 128MB -->
+                    <outputLimit>
+                        <default unit="byte">134217728</default>
+                        <hard unit="byte">134217728</hard>
+                    </outputLimit>
+                    <!-- outputLimit for sync queries: no limit -->
+                    <uploadLimit>
+                        <default unit="row">100000</default>
+                        <hard unit="row">100000</hard>
+                    </uploadLimit>
+    
+                </capability>
+                </ri:Resource>
+            </metadata>
+        </record>
+    </GetRecord>
+  cadc.nrc.ca__cfht.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/CFHT</identifier>
+            <datestamp>2019-06-15T21:15:29Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:29:07Z" status="active" updated="2019-06-15T21:15:29Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Canada-France-Hawaii Telescope Archive</title>
+              <shortName xmlns="">CFHT Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/CFHT</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__cfhtmegapipe.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/CFHTMEGAPIPE</identifier>
+            <datestamp>2019-06-15T21:15:28Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:45:47Z" status="active" updated="2019-06-15T21:15:28Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Canada-France-Hawaii Telescope Megapipe Collection</title>
+              <shortName xmlns="">CFHT Megapipe</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/CFHTMEGAPIPE</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>Stephen Gwyn</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>Stephen.Gwyn@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__cfhtterapix.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/CFHTTERAPIX</identifier>
+            <datestamp>2019-06-15T21:15:27Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:48:17Z" status="active" updated="2019-06-15T21:15:27Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Canada-France-Hawaii Telescope Terapix Collection</title>
+              <shortName xmlns="">CFHT Terapix</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/CFHTTERAPIX</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__cfhtwirwolf.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/CFHTWIRWOLF</identifier>
+            <datestamp>2019-06-15T21:15:26Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:50:29Z" status="active" updated="2019-06-15T21:15:26Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Canada-France-Hawaii Telescope Wirwolf Collection</title>
+              <shortName xmlns="">CFHT Wirwolf</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/CFHTWIRWOLF</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>Stephen Gwyn</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>Stephen.Gwyn@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__cgps.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/CGPS</identifier>
+            <datestamp>2019-06-15T21:15:25Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:51:24Z" status="active" updated="2019-06-15T21:15:25Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">CGPS Archive</title>
+              <shortName xmlns="">CGPS Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/CGPS</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__cvo.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/cvo</identifier>
+            <datestamp>2019-06-15T21:15:24Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2012-04-26T15:58:20Z" status="active" updated="2019-06-15T21:15:24Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Canadian Virtual Observatory</title>
+              <shortName xmlns="">CVO</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/cvo</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org">
+             Canadian Astronomy Data Centre
+          </publisher>
+                <contact>
+                  <name>Patrick Dowler</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>patrick.dowler@nrc-cnrc.gc.ca</email>
+                  <telephone>250-363-6914</telephone>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>CVO web site</description>
+                <referenceURL>https://services.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/cvo/</referenceURL>
+                <type>Organisation</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__dao.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/DAO</identifier>
+            <datestamp>2019-06-15T21:15:23Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:52:38Z" status="active" updated="2019-06-15T21:15:23Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Dominion Astrophysical Observatory Archive</title>
+              <shortName xmlns="">DAO Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/DAO</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>David Bohlender</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>David.Bohlender@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__daoplates.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/DAOPLATES</identifier>
+            <datestamp>2019-06-15T21:15:22Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:53:58Z" status="active" updated="2019-06-15T21:15:22Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Dominion Astrophysical Observatory Plate Archive</title>
+              <shortName xmlns="">DAO Plates</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/DAOPLATES</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>David Bohlender</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>David.Bohlender@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__fuse.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/FUSE</identifier>
+            <datestamp>2019-06-15T21:15:21Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:55:22Z" status="active" updated="2019-06-15T21:15:21Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Far Ultraviolet Spectroscopic Explorer Archive</title>
+              <shortName xmlns="">FUSE Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/FUSE</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>David Bohlender</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>David.Bohlender@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__gemini.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/GEMINI</identifier>
+            <datestamp>2019-06-15T21:15:19Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:58:50Z" status="active" updated="2019-06-15T21:15:19Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Gemini Telescope Archive</title>
+              <shortName xmlns="">Gemini Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/GEMINI</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>David Bohlender</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>David.Bohlender@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__gms.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/gms</identifier>
+            <datestamp>2021-10-29T18:00:00Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2021-10-29T18:00:00Z" status="active" updated="2021-10-29T18:00:00Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1"
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vr:Service" >
+              <title xmlns="">CADC/CANFAR Group Membership Service</title>
+              <shortName xmlns="">CADC/CANFAR GMS</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/gms</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <creator>
+                  <name />
+                </creator>
+                <contact>
+                  <name>John Ouellette</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>John.Ouellette@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>This is the CADC/CANFAR login and Group Membership service</description>
+                <referenceURL>https://www.canfar.net/</referenceURL>
+                <type>Other</type>
+              </content>
+                <capability standardID="ivo://ivoa.net/std/VOSI#capabilities">
+                    <interface xsi:type="vs:ParamHTTP" role="std">
+                        <accessURL use="full">https://ws-cadc.canfar.net/ac/capabilities</accessURL>
+                    </interface>
+                </capability>
+                
+                <capability standardID="ivo://ivoa.net/std/VOSI#availability">
+                    <interface xsi:type="vs:ParamHTTP" role="std">
+                        <accessURL use="full">https://ws-cadc.canfar.net/ac/availability</accessURL>
+                    </interface>
+                </capability>
+                
+                <capability standardID="ivo://ivoa.net/std/GMS#search-1.0">
+                    <interface xsi:type="vs:ParamHTTP" role="std" version="1.0">
+                        <accessURL use="base">https://ws-cadc.canfar.net/ac/search</accessURL>
+                        <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                        <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                        <securityMethod standardID="ivo://ivoa.net/sso#token" />
+                    </interface>
+                </capability>
+                
+                <capability standardID="ivo://ivoa.net/sso#tls-with-password">
+                    <interface xsi:type="vs:ParamHTTP" role="std" version="2.0">
+                        <accessURL use="base">https://ws-cadc.canfar.net/ac/login</accessURL>
+                    </interface>
+                </capability>
+                
+                <capability standardID="ivo://ivoa.net/sso#OpenID">
+                    <interface xsi:type="vs:ParamHTTP" role="std" version="2.0">
+                        <accessURL use="base">https://ws-cadc.canfar.net/ac</accessURL>
+                    </interface>
+                </capability>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__hips.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/hips</identifier>
+            <datestamp>2019-06-15T21:15:18Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2018-02-05T09:19:24Z" status="active" updated="2019-06-15T21:15:18Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1"
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vr:Service" >
+              <title xmlns="">CADC image/cube HiPS service (Collection 1)</title>
+              <identifier xmlns="">ivo://cadc.nrc.ca/hips</identifier>
+              <curation xmlns="">
+                <publisher>CADC</publisher>
+                <creator>
+                  <name>Canadian Astronomy Data Centre</name>
+                </creator>
+                <contact>
+                  <name>CADC Helpdesk</name>
+                  <email>cadc@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject>CADC image/cube HiPS service</subject>
+                <description>The CADC provides a collection of reference surveys available using the HiPS protocol.  All collections are clones of the main HIPS server at CDS (http://aladin.u-strasbg.fr/hips/). Additional services will be added as they become available.</description>
+                <referenceURL>http://aladin.u-strasbg.fr/hips/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+              <capability standardID="ivo://ivoa.net/std/hips#hipslist-1.0" xmlns="">
+                <interface role="std" xsi:type="vs:ParamHTTP">
+                  <accessURL use="full">https://hips.canfar.net/hipslist.txt</accessURL>
+                </interface>
+              </capability>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__hips2.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header status="deleted">
+            <identifier>ivo://cadc.nrc.ca/hips2</identifier>
+            <datestamp>2019-09-20T16:00:30Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__hst.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/HST</identifier>
+            <datestamp>2019-06-15T21:15:16Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:37:34Z" status="active" updated="2019-06-15T21:15:16Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Hubble Space Telescope Archive</title>
+              <shortName xmlns="">HST Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/HST</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>Daniel Durand</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>Daniel.Durand@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__hsthla.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/HSTHLA</identifier>
+            <datestamp>2019-06-15T21:15:15Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:59:56Z" status="active" updated="2019-06-15T21:15:15Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Hubble Legacy Archive Collection</title>
+              <shortName xmlns="">HLA Collection</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/HSTHLA</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>Daniel Durand</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>Daniel.Durand@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__iris.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/IRIS</identifier>
+            <datestamp>2019-06-15T21:15:14Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T10:01:27Z" status="active" updated="2019-06-15T21:15:14Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">IRIS Archive</title>
+              <shortName xmlns="">IRIS Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/IRIS</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+                <relationship>
+                  <relationshipType>isServedBy</relationshipType>
+                  <relatedResource ivo-id="ivo://cadc.nrc.ca/sia">CADC SIA 2.0 Service</relatedResource>
+                </relationship>
+                <relationship>
+                  <relationshipType>isServedBy</relationshipType>
+                  <relatedResource ivo-id="ivo://cadc.nrc.ca/argus">CADC Archive TAP Service</relatedResource>
+                </relationship>
+              </content>
+              <coverage xmlns="" />
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__jcmt.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/JCMT</identifier>
+            <datestamp>2019-06-15T21:15:13Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T09:33:09Z" status="active" updated="2019-06-15T21:15:13Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">James Clerk Maxwell Telescope Archive</title>
+              <shortName xmlns="">JCMT Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/JCMT</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__macho.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/MACHO</identifier>
+            <datestamp>2019-06-15T21:15:13Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T10:03:06Z" status="active" updated="2019-06-15T21:15:13Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">MACHO Data Archive</title>
+              <shortName xmlns="">MACHO Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/MACHO</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__most.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/MOST</identifier>
+            <datestamp>2019-06-15T21:15:12Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T10:05:38Z" status="active" updated="2019-06-15T21:15:12Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Microvariability and Oscillation of Stars Satellite Archive</title>
+              <shortName xmlns="">MOST Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/MOST</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>David Bohlender</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>David.Bohlender@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__omm.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/OMM</identifier>
+            <datestamp>2019-06-15T21:15:11Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T10:07:35Z" status="active" updated="2019-06-15T21:15:11Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Observatoire du Mont-Megantic Archive</title>
+              <shortName xmlns="">OMM Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/OMM</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>Daniel Durand</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>Daniel.Durand@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__org.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/org</identifier>
+            <datestamp>2019-06-15T21:15:10Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2012-04-26T16:04:31Z" status="active" updated="2019-06-15T21:15:10Z" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" xsi:type="vr:Organisation" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">Canadian Astronomy Data Centre</title>
+              <shortName xmlns="">CADC</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/org</identifier>
+              <curation xmlns="">
+                <publisher>Canadian Astronomy Data Centre</publisher>
+                <contact>
+                  <name>David Schade</name>
+                  <address>5071 West Saanich Rd
+    Victoria, BC, Canada
+    V9E 2E7</address>
+                  <email>david.schade@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>The CADC operates a large number of archives for both ground-based and
+          space-based observatories.</description>
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Organisation</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__registry.xml: |
+    <?xml version="1.0" encoding="UTF-8"?>
+    <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/registry</identifier>
+            <datestamp>2021-09-19T23:00:20Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2011-12-09T14:24:09Z" status="active" updated="2021-09-19T23:00:20Z" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:vg="http://www.ivoa.net/xml/VORegistry/v1.0" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0"
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vg:Registry" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">CADC Registry</title>
+              <shortName xmlns="">CADC Registry</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/registry</identifier>
+              <curation xmlns="">
+                <publisher>Canadian Astronomy Data Centre</publisher>
+                <contact>
+                  <name>John Ouellette</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>john.ouellette@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject>registry</subject>
+                <description>CADC Registry</description>
+                <referenceURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg</referenceURL>
+                <type>Registry</type>
+              </content>
+              <capability standardID="ivo://ivoa.net/std/VOSI#capabilities">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                    <accessURL use="full">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg/capabilities</accessURL>
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/Registry" xsi:type="vg:Harvest">
+                <interface role="std" xsi:type="vg:OAIHTTP">
+                  <accessURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/reg/oai</accessURL>
+                </interface>
+                <maxRecords>100</maxRecords>
+              </capability>
+              <full xmlns="">false</full>
+              <managedAuthority xmlns="">cadc.nrc.ca</managedAuthority>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__sia.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/sia</identifier>
+            <datestamp>2021-09-19T23:00:40Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-03-02T10:01:34Z" status="active" updated="2021-09-19T23:00:40Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1"
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vs:CatalogService" >
+              <title xmlns="">CADC Image Search (SIA)</title>
+              <shortName>CADC SIA</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/sia</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org">Canadian Astronomy Data Centre</publisher>
+                <contact>
+                  <name>John Ouellette</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>john.ouellette@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description>Image search and retrieval for CADC imaging data.</description>
+                <referenceURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/sia/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+              <capability standardID="ivo://ivoa.net/std/VOSI#capabilities" xmlns="">
+                <interface version="1.0" xsi:type="vs:ParamHTTP">
+                  <accessURL use="full">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/sia/capabilities</accessURL>
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSI#availability" xmlns="">
+                <interface version="1.0" xsi:type="vs:ParamHTTP">
+                  <accessURL use="full">https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/sia/availability</accessURL>
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/SIA" xmlns="">
+                <interface role="std" version="1.0" xsi:type="vs:ParamHTTP">
+                  <accessURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/sia/query?</accessURL>
+                  <param std="false" use="optional">
+                    <name>collection</name>
+                    <description>Specify the name of a single data collection to search: actual values that can be used are dependent on the presence of calibrated images in the entire archive; the values are given in the output as a field with name="collection". The default is to search all collections.</description>
+                    <dataType arraysize="1">string</dataType>
+                  </param>
+                  <param std="false" use="optional">
+                    <name>mode</name>
+                    <description>Specify the type of accessURL to include in the output. Recognised values are archive (retrieve the full image) and cutout (retrieve approximately the region-of-interest). The default mode is archive mode.</description>
+                    <dataType arraysize="1">string</dataType>
+                  </param>
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/SIA#query-2.0" xmlns="">
+                <interface role="std" version="2.0" xsi:type="vs:ParamHTTP">
+                  <accessURL>https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/sia/v2query</accessURL>
+                  <securityMethod />
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__tap.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header status="deleted">
+            <identifier>ivo://cadc.nrc.ca/tap</identifier>
+            <datestamp>2019-09-20T16:00:40Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__ukirt.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/UKIRT</identifier>
+            <datestamp>2019-06-15T21:15:07Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T10:03:56Z" status="active" updated="2019-06-15T21:15:07Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">UKIRT Archive</title>
+              <shortName xmlns="">UKIRT Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/UKIRT</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__vault.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/vault</identifier>
+            <datestamp>2019-07-23T20:30:00Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2019-07-23T20:30:00Z" status="active" updated="2019-07-23T20:30:00Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1"
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vr:Service" >
+              <title xmlns="">CANFAR VOSpace Service</title>
+              <shortName xmlns="">CANFAR VOSpace</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/vault</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <creator>
+                  <name />
+                </creator>
+                <contact>
+                  <name>John Ouellette</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>John.Ouellette@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.canfar.net/</referenceURL>
+                <type>Other</type>
+              </content>
+              <capability standardID="ivo://ivoa.net/std/VOSI#capabilities">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/capabilities</accessURL>
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSI#availability">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/availability</accessURL>
+                </interface>
+              </capability>
+              <capability standardID="vos://cadc.nrc.ca~vospace/CADC/std/LOGGING#logControl-1.0">
+                <interface xsi:type="vs:ParamHTTP" role="std" version="1.0">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/logControl</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSpace/v2.0#views">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/views</accessURL>
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSpace/v2.0#nodes">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/nodes</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/nodes</accessURL>
+                  <securityMethod standardID="vos://cadc.nrc.ca~vospace/CADC/std/Auth#token-1.0" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/nodes</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/nodes</accessURL>
+                  <securityMethod standardID="http://www.w3.org/Protocols/HTTP/1.0/spec.html#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/nodes</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/nodes</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSpace/v2.0#transfers">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/transfers</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/transfers</accessURL>
+                  <securityMethod standardID="vos://cadc.nrc.ca~vospace/CADC/std/Auth#token-1.0" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/transfers</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/auth/transfers</accessURL>
+                  <securityMethod standardID="http://www.w3.org/Protocols/HTTP/1.0/spec.html#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/transfers</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/transfers</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/transfers</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSpace/v2.0#sync">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                  <securityMethod standardID="vos://cadc.nrc.ca~vospace/CADC/std/Auth#token-1.0" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/auth/synctrans</accessURL>
+                  <securityMethod standardID="http://www.w3.org/Protocols/HTTP/1.0/spec.html#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/synctrans</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/synctrans</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSpace#sync-2.1">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                  <securityMethod standardID="vos://cadc.nrc.ca~vospace/CADC/std/Auth#token-1.0" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/auth/synctrans</accessURL>
+                  <securityMethod standardID="http://www.w3.org/Protocols/HTTP/1.0/spec.html#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/synctrans</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/synctrans</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+              <capability standardID="ivo://ivoa.net/std/VOSpace/v2.x#files">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/files</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/files</accessURL>
+                  <securityMethod standardID="vos://cadc.nrc.ca~vospace/CADC/std/Auth#token-1.0" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/files</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/files</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/files</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+              <capability standardID="vos://cadc.nrc.ca~vospace/CADC/std/UWS#update-1.0">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/jobUpdater</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/jobUpdater</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/auth/jobUpdater</accessURL>
+                  <securityMethod standardID="http://www.w3.org/Protocols/HTTP/1.0/spec.html#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/jobUpdater</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/jobUpdater</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+              <capability standardID="vos://cadc.nrc.ca~vospace/CADC/std/VOSpace#xfer">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/xfer</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/xfer</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/xfer</accessURL>
+                  <securityMethod standardID="vos://cadc.nrc.ca~vospace/CADC/std/Auth#token-1.0" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/auth/xfer</accessURL>
+                  <securityMethod standardID="http://www.w3.org/Protocols/HTTP/1.0/spec.html#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/xfer</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/xfer</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+              <capability standardID="vos://cadc.nrc.ca~vospace/CADC/std/VOSpace#nodeprops">
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/nodeprops</accessURL>
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/nodeprops</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/auth/nodeprops</accessURL>
+                  <securityMethod standardID="http://www.w3.org/Protocols/HTTP/1.0/spec.html#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="base">https://ws-cadc.canfar.net/vault/auth/nodeprops</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#BasicAA" />
+                </interface>
+                <interface xsi:type="vs:ParamHTTP" role="std">
+                  <accessURL use="full">https://ws-cadc.canfar.net/vault/nodeprops</accessURL>
+                  <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                </interface>
+              </capability>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__vgps.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header>
+            <identifier>ivo://cadc.nrc.ca/VGPS</identifier>
+            <datestamp>2019-06-15T21:15:06Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+          <metadata>
+            <ri:Resource created="2016-10-10T10:04:42Z" status="active" updated="2019-06-15T21:15:06Z" 
+                         xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                         xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                         xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                         xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                         xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" xsi:type="vs:DataCollection" 
+                         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+              <title xmlns="">VGPS Archive</title>
+              <shortName xmlns="">VGPS Archive</shortName>
+              <identifier xmlns="">ivo://cadc.nrc.ca/VGPS</identifier>
+              <curation xmlns="">
+                <publisher ivo-id="ivo://cadc.nrc.ca/org"> Canadian Astronomy Data Centre </publisher>
+                <contact>
+                  <name>JJ Kavelaars</name>
+                  <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                  <email>JJ.Kavelaars@nrc-cnrc.gc.ca</email>
+                </contact>
+              </curation>
+              <content xmlns="">
+                <subject />
+                <description />
+                <referenceURL>https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/</referenceURL>
+                <type>Archive</type>
+                <contentLevel>Research</contentLevel>
+              </content>
+            </ri:Resource>
+          </metadata>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__vospace.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+      <GetRecord>
+        <record>
+          <header status="deleted">
+            <identifier>ivo://cadc.nrc.ca/vospace</identifier>
+            <datestamp>2019-09-20T16:00:20Z</datestamp>
+            <setSpec>ivo_managed</setSpec>
+          </header>
+        </record>
+      </GetRecord>
+  cadc.nrc.ca__youcat.xml: |
+    <?xml version="1.0" encoding="utf-8"?>
+    <GetRecord>
+        <record>
+            <header>
+                <identifier>ivo://cadc.nrc.ca/youcat</identifier>
+                <datestamp>2024-11-06T23:59:00Z</datestamp>
+                <setSpec>ivo_managed</setSpec>
+            </header>
+        <metadata>
+            <ri:Resource created="2021-01-28T21:40:10Z" status="active" updated="2024-11-06T23:59:00Z" 
+                xmlns:cea="http://www.ivoa.net/xml/CEA/v1.0rc1" 
+                xmlns:ri="http://www.ivoa.net/xml/RegistryInterface/v1.0" 
+                xmlns:va="http://www.ivoa.net/xml/VOApplication/v1.0rc1" 
+                xmlns:vr="http://www.ivoa.net/xml/VOResource/v1.0" 
+                xmlns:vs="http://www.ivoa.net/xml/VODataService/v1.1" 
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="vs:CatalogService" >
+                
+                <title xmlns="">CANFAR User Catalogue Query Service</title>
+                <shortName>YouCat</shortName>
+                <identifier xmlns="">ivo://cadc.nrc.ca/youcat</identifier>
+                <curation xmlns="">
+                    <publisher ivo-id="ivo://cadc.nrc.ca/org">Canadian Astronomy Data Centre</publisher>
+                    <contact>
+                        <name>Patrick Dowler</name>
+                        <address>5071 West Saanich Rd Victoria, BC, Canada V9E 2E7</address>
+                        <email>patrick.dowler@nrc-cnrc.gc.ca</email>
+                    </contact>
+                </curation>
+                <content xmlns="">
+                    <subject />
+                    <description>
+                        YouCat is a query service for catalogues hosted by CANFAR. This service
+                        provides Table Access Protocol (TAP) API access to catalogues created by
+                        project teams. 
+                        
+                        YouCat also implements a prototype VOSI-tables extension that allows users
+                        to create, update table metadata add table content (rows), create indices,
+                        and delete tables in the database. Users can also control access to their 
+                        own tables (public to allow anonymous querying, protected so only members 
+                        of specified groups can query, and private where only the owner can query).
+                        
+                        Users who want to create tables must request an allocation (schema) by email
+                        to support@canfar.net.
+                        
+                        Currently available catalogues include: VLASS, CFHTLS, KiDS, PAndAS, RCSLens.
+                    </description>
+                    <referenceURL>https://ws-uv.canfar.net/youcat</referenceURL>
+                    <type>Other</type>
+                </content>
+                    <capability standardID="ivo://ivoa.net/std/VOSI#capabilities">
+                        <interface xsi:type="vs:ParamHTTP" role="std">
+                            <accessURL use="full">https://ws-uv.canfar.net/youcat/capabilities</accessURL>
+                        </interface>
+                    </capability>
+                    <capability standardID="ivo://ivoa.net/std/VOSI#availability">
+                        <interface xsi:type="vs:ParamHTTP" role="std">
+                            <accessURL use="full">https://ws-uv.canfar.net/youcat/availability</accessURL>
+                        </interface>
+                    </capability>
+                    <capability standardID="vos://cadc.nrc.ca~vospace/CADC/std/Logging#control-1.0">
+                        <interface xsi:type="vs:ParamHTTP" role="std" version="1.0">
+                            <accessURL use="full">https://ws-uv.canfar.net/youcat/logControl</accessURL>
+                            <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                        </interface>
+                    </capability>
+                    <capability standardID="ivo://ivoa.net/std/VOSI#tables-1.1">
+                        <interface xsi:type="vs:ParamHTTP" role="std" version="1.1">
+                            <accessURL use="base">https://ws-uv.canfar.net/youcat/tables</accessURL>
+                            <securityMethod />
+                            <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#token" />
+                        </interface>
+                    </capability>
+                    <!-- prototype async table-update -->
+                    <capability standardID="ivo://ivoa.net/std/VOSI#table-update-async-1.x">
+                        <interface xsi:type="vs:ParamHTTP" role="std">
+                            <accessURL use="base">https://ws-uv.canfar.net/youcat/table-update</accessURL>
+                            <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#token" />
+                        </interface>
+                    </capability>
+                    <!-- prototype sync table-load -->
+                    <capability standardID="ivo://ivoa.net/std/VOSI#table-load-sync-1.x">
+                        <interface xsi:type="vs:ParamHTTP" role="std">
+                            <accessURL use="base">https://ws-uv.canfar.net/youcat/load</accessURL>
+                            <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#token" />
+                        </interface>
+                    </capability>
+                    <!-- prototype table permissions -->
+                    <capability standardID="ivo://ivoa.net/std/VOSI#table-permissions-1.x">
+                        <interface xsi:type="vs:ParamHTTP" role="std">
+                            <accessURL use="base">https://ws-uv.canfar.net/youcat/permissions</accessURL>
+                            <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#token" />
+                        </interface>
+                    </capability>
+                    <!-- TAP-1.1 -->
+                    <capability xmlns:tr="http://www.ivoa.net/xml/TAPRegExt/v1.0" standardID="ivo://ivoa.net/std/TAP" xsi:type="tr:TableAccess">
+                        <interface xsi:type="vs:ParamHTTP" role="std" version="1.1">
+                            <accessURL use="base">https://ws-uv.canfar.net/youcat</accessURL>
+                            <securityMethod />
+                            <securityMethod standardID="ivo://ivoa.net/sso#cookie" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#tls-with-certificate" />
+                            <securityMethod standardID="ivo://ivoa.net/sso#token" />
+                        </interface>
+                        <language>
+                            <name>ADQL</name>
+                            <version ivo-id="ivo://ivoa.net/std/ADQL#v2.0">2.0</version>
+                            <description>ADQL-2.0</description>
+                            <languageFeatures type="ivo://ivoa.net/std/TAPRegExt#features-adqlgeo">
+                                <feature>
+                                    <form>POINT</form>
+                                </feature>
+                                <feature>
+                                    <form>CIRCLE</form>
+                                </feature>
+                                <feature>
+                                    <form>POLYGON</form>
+                                </feature>
+                                <feature>
+                                    <form>CONTAINS</form>
+                                </feature>
+                                <feature>
+                                    <form>INTERSECTS</form>
+                                </feature>
+                                <feature>
+                                    <form>COORD1</form>
+                                </feature>
+                                <feature>
+                                    <form>COORD2</form>
+                                </feature>
+                            </languageFeatures>
+                        </language>
+                        <outputFormat ivo-id="ivo://ivoa.net/std/TAPRegExt#output-votable-td">
+                            <mime>application/x-votable+xml</mime>
+                            <alias>votable</alias>
+                        </outputFormat>
+                        <outputFormat ivo-id="ivo://ivoa.net/std/TAPRegExt#output-votable-td">
+                            <mime>text/xml</mime>
+                        </outputFormat>
+                        <outputFormat>
+                            <mime>text/csv</mime>
+                            <alias>csv</alias>
+                        </outputFormat>
+                        <outputFormat>
+                            <mime>text/tab-separated-values</mime>
+                            <alias>tsv</alias>
+                        </outputFormat>
+                        <uploadMethod ivo-id="ivo://ivoa.net/std/TAPRegExt#upload-inline" />
+                        <uploadMethod ivo-id="ivo://ivoa.net/std/TAPRegExt#upload-http" />
+                        <uploadMethod ivo-id="ivo://ivoa.net/std/TAPRegExt#upload-https" />
+                        <retentionPeriod>
+                            <default>604800</default>
+                            <hard>604800</hard>
+                        </retentionPeriod>
+                        <executionDuration>
+                            <default>600</default>
+                            <hard>600</hard>
+                        </executionDuration>
+                        <!-- outputLimit for async queries: 128MB -->
+                        <outputLimit>
+                            <default unit="byte">134217728</default>
+                            <hard unit="byte">134217728</hard>
+                        </outputLimit>
+                        <!-- outputLimit for sync queries: no limit -->
+                        <uploadLimit>
+                            <default unit="row">10000</default>
+                            <hard unit="row">10000</hard>
+                        </uploadLimit>
+                    </capability>
+                </ri:Resource>
+            </metadata>
+        </record>
+    </GetRecord>
