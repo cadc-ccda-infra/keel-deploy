@@ -1,0 +1,9 @@
+dependencies:
+- name: reg
+  repository: oci://images.opencadc.org/core/charts
+  version: 1.2.3
+- name: reg-oai-cadc-content
+  repository: file://../reg-oai-cadc-content
+  version: 0.1.0
+digest: sha256:ca2dbd8681527bf1f22714af750e930799a4cf66dbef586cf447e6bf5925c0f0
+generated: "2026-12-22T10:30:35.938356697-07:00"

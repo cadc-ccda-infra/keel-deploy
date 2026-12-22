@@ -1,0 +1,50 @@
+# Values for the OpenCADC `reg` sub-chart under helm/charts/cadc-west.canfar.net/reg-stack.
+reg:
+  # IVOA Registry (reg) chart defaults; see chart values:
+  # https://images-rc.canfar.net/chartrepo/library (chart reg).
+
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 8675309
+    runAsGroup: 8675309
+    fsGroup: 8675309
+    seccompProfile:
+      type: RuntimeDefault
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    privileged: false
+    runAsNonRoot: true
+    runAsUser: 8675309
+    runAsGroup: 8675309
+    capabilities:
+      drop:
+        - ALL
+    seccompProfile:
+      type: RuntimeDefault
+
+  ingress:
+    enabled: true
+    className: ""
+    annotations: {}
+
+  # CVE-2026-114938: Disable BASE64Intrinsics to avoid potential security issues.
+  env:
+    - name: JAVA_TOOL_OPTIONS
+      value: "-XX:-UseBASE64Intrinsics"
+
+  affinity:
+    nodeAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 50
+        preference: 
+          matchExpressions:
+          - key: skaha.opencadc.org/node-type
+            operator: In
+            values:
+            - service-node
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+        - matchExpressions:
+          - key: nvidia.com/gpu.count
+            operator: DoesNotExist

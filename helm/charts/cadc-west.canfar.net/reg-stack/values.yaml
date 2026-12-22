@@ -1,0 +1,4 @@
+# Values for the OpenCADC reg sub-chart are passed under the `reg` key (see helm/values/cadc-west.canfar.net/reg-stack/).
+
+oai:
+  enabled: false

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: reg-oai-cadc-content
+description: OAI-PMH harvest XML for the cadc.nrc.ca IVOA registry authority
+type: application
+version: 0.1.0
+appVersion: "1.0.0"
