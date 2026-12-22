@@ -1,4 +1,4 @@
-# Values for the OpenCADC `reg` sub-chart under helm/charts/cadc-west.canfar.net/reg.
+# Values for the OpenCADC `reg` sub-chart under helm/charts/cadc-west.canfar.net/reg-stack.
 reg:
   # IVOA Registry (reg) chart defaults; see chart values:
   # https://images-rc.canfar.net/chartrepo/library (chart reg).

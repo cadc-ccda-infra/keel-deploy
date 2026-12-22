@@ -1,4 +1,4 @@
-# cadc-west-reg
+# cadc-west-reg-stack
 
 Umbrella chart for the CADC West **reg** (IVOA Registry) deployment.
 
@@ -7,7 +7,7 @@ Umbrella chart for the CADC West **reg** (IVOA Registry) deployment.
 | `reg` | `oci://images.opencadc.org/core/charts/reg` | OpenCADC registry service |
 | `reg-oai-cadc-content` | `../reg-oai-cadc-content` | OAI-PMH XML ConfigMap (optional) |
 
-Environment overlays live in `helm/values/cadc-west.canfar.net/reg/`. Enable OAI publishing with:
+Environment overlays live in `helm/values/cadc-west.canfar.net/reg-stack/`. Enable OAI publishing with:
 
 ```yaml
 oai:

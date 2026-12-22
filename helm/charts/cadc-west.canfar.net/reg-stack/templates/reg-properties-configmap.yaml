@@ -3,7 +3,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "cadc-west-reg.regPropertiesConfigMapName" . }}
+  name: {{ include "cadc-west-reg-stack.regPropertiesConfigMapName" . }}
   labels:
     app.kubernetes.io/managed-by: {{ .Release.Service }}
     app.kubernetes.io/instance: {{ .Release.Name }}
