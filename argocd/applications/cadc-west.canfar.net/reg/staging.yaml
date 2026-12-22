@@ -10,9 +10,9 @@ metadata:
 spec:
   project: cadc
   sources:
-    - repoURL: oci://images.opencadc.org/core/charts/reg
-      path: .
-      targetRevision: 1.2.3
+    - repoURL: https://github.com/cadc-ccda-infra/keel-deploy.git
+      targetRevision: main
+      path: helm/charts/cadc-west.canfar.net/reg
       helm:
         valueFiles:
           - $values/helm/values/cadc-west.canfar.net/reg/base.yaml

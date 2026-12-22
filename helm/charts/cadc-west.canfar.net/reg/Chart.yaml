@@ -1,0 +1,14 @@
+apiVersion: v2
+name: cadc-west-reg
+description: CADC West umbrella chart for the IVOA Registry (reg) with optional OAI-PMH content
+type: application
+version: 0.1.0
+appVersion: "1.2.3"
+dependencies:
+  - name: reg
+    version: 1.2.3
+    repository: oci://images.opencadc.org/core/charts
+  - name: reg-oai-cadc-content
+    version: 0.1.0
+    repository: file://../reg-oai-cadc-content
+    condition: oai.enabled

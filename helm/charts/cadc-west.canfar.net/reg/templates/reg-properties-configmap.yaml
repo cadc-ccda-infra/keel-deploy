@@ -1,0 +1,13 @@
+{{- $authority := dig "application" "authority" "" .Values.reg | trim -}}
+{{- if $authority }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "cadc-west-reg.regPropertiesConfigMapName" . }}
+  labels:
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  reg.properties: |
+    org.opencadc.reg.authority = {{ $authority }}
+{{- end }}
